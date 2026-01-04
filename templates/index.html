@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>我的待办清单</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; }
+        .task { margin-bottom: 10px; border-bottom: 1px solid #ccc; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h2>待办事项列表</h2>
+    
+    <form action="/" method="POST">
+        <input type="text" name="content" placeholder="输入新任务..." required>
+        <button type="submit">添加</button>
+    </form>
+
+    <hr>
+
+    {% for task in tasks %}
+    <div class="task">
+        {{ task.content }} 
+        <a href="/delete/{{ task.id }}" style="color: red; margin-left: 20px;">删除</a>
+    </div>
+    {% endfor %}
+</body>
+</html>
